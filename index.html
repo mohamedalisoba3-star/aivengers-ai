@@ -670,7 +670,9 @@ else{fetch("https://aivengers-dash.vercel.app/api/hit",{method:"POST",body:b,mod
   const reel = id => "https://www.facebook.com/reel/" + id + "/";
   const RAW_DEFAULTS = [
     { url: reel("1073108139126948"), vertical: true,
-      title: pair("من أحدث أعمالنا لبراند ود — حلاوة طحينية", "من أحدث أعمالنا لبراند ود — حلاوة طحينية"),
+      caption: pair("من أحدث أعمالنا لبراند ود — حلاوة طحينية", "من أحدث أعمالنا لبراند ود — حلاوة طحينية"),
+      type: pair("إعلان بالذكاء الاصطناعي", "إعلان بالذكاء الاصطناعي"),
+      title: pair("إعلان حلاوة طحينية", "إعلان حلاوة طحينية"),
       desc: pair("", "") },
     { url: "https://www.facebook.com/reel/27127902863573423/", vertical: true,
       type: pair("AI commercial", "إعلان بالذكاء الاصطناعي"),
@@ -723,6 +725,7 @@ else{fetch("https://aivengers-dash.vercel.app/api/hit",{method:"POST",body:b,mod
       realClient: !!fields.realClient,
       linkOnly: !!fields.linkOnly,
       client: fields.client || null,
+      caption: fields.caption || null,
       type: fields.type || pair("", ""),
       title: fields.title,
       desc: fields.desc
@@ -968,7 +971,9 @@ else{fetch("https://aivengers-dash.vercel.app/api/hit",{method:"POST",body:b,mod
 
     const info = document.createElement("div");
     info.className = "project-info";
-    if (p.client && document.body.classList.contains("gold")) {
+    if (p.caption) {
+      info.append(t("span", "project-client-badge", p.caption));
+    } else if (p.client && document.body.classList.contains("gold")) {
       const badge=document.createElement("span");badge.className="project-client-badge";
       badge.append(t("span","client-label-text",{en:"One of our latest projects for ",ar:"من أحدث أعمالنا للعميل: "}),t("strong","client-name",p.client));info.append(badge);
     } else if (p.client || p.realClient) info.append(t("span", "project-client-badge", badgeTexts(p)));
