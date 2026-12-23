@@ -487,10 +487,9 @@ body.gold .concept-ribbon{position:relative;overflow:hidden}
             <div class="pricing-field"><label for="price-mode" data-en="Production type" data-ar="نوع التنفيذ">Production type</label><select id="price-mode"><option value="ai" selected data-en="AI video" data-ar="فيديو بالذكاء الاصطناعي">AI video</option><option value="phone" data-en="Real filming: phone + pro lighting" data-ar="تصوير حقيقي بالموبايل وإضاءة احترافية">Real filming: phone + pro lighting</option><option value="camera" data-en="Real filming: camera + lenses" data-ar="تصوير حقيقي بالكاميرا والعدسات">Real filming: camera + lenses</option></select></div>
             <div class="fields-group" id="ai-fields">
               <div class="pricing-field"><label for="price-duration" data-en="Video duration" data-ar="مدة الفيديو">Video duration</label><select id="price-duration"><option value="15" data-en="15 seconds" data-ar="15 ثانية">15 seconds</option><option value="30" selected data-en="30 seconds" data-ar="30 ثانية">30 seconds</option><option value="60" data-en="60 seconds" data-ar="60 ثانية">60 seconds</option></select></div>
-              <div class="pricing-field"><label for="price-format" data-en="Ad format" data-ar="نوع الإعلان">Ad format</label><select id="price-format"><option value="tabletop" data-en="Tabletop product ad" data-ar="تصوير منتج Tabletop">Tabletop product ad</option><option value="location" data-en="Place or venue ad" data-ar="إعلان لمكان">Place or venue ad</option><option value="ugc" data-en="UGC-style ad" data-ar="إعلان بأسلوب UGC">UGC-style ad</option><option value="cartoon" data-en="Cartoon video" data-ar="فيديو كرتوني">Cartoon video</option></select></div>
+              <div class="pricing-field"><label for="price-format" data-en="Ad format" data-ar="نوع الإعلان">Ad format</label><select id="price-format"><option value="tabletop" data-en="Tabletop product ad" data-ar="تصوير منتج Tabletop">Tabletop product ad</option><option value="location" data-en="Place or venue ad" data-ar="إعلان لمكان">Place or venue ad</option><option value="ugc" data-en="UGC-style ad" data-ar="إعلان بأسلوب UGC">UGC-style ad</option></select></div>
               <div class="pricing-field" id="quality-field"><label for="price-quality" data-en="Quality" data-ar="الجودة">Quality</label><select id="price-quality"><option value="basic" selected data-en="Standard quality" data-ar="جودة عادية">Standard quality</option><option value="high" data-en="High quality" data-ar="جودة عالية">High quality</option></select></div>
               <div class="pricing-field"><label for="price-voiceover" data-en="Voice-over" data-ar="تعليق صوتي">Voice-over</label><select id="price-voiceover"><option value="no" selected data-en="No" data-ar="لا">No</option><option value="yes" data-en="Yes (+50 EGP)" data-ar="نعم (+50 جنيه)">Yes (+50 EGP)</option></select></div>
-              <p class="pricing-note" data-en="Voice-over is not available for cartoon videos." data-ar="التعليق الصوتي غير متاح للفيديو الكرتوني.">Voice-over is not available for cartoon videos.</p>
             </div>
             <div class="fields-group" id="real-fields" hidden>
               <p class="pricing-note" id="real-note" data-en="Real filming with a phone, professional lighting, a mic if needed, and editing. The final price depends on the agreement and the filming location." data-ar="تصوير حقيقي بالموبايل مع إضاءة احترافية، ومايك لو لزم، ومونتاج. السعر النهائي حسب الاتفاق ومكان التصوير.">Real filming with a phone, professional lighting, a mic if needed, and editing. The final price depends on the agreement and the filming location.</p>
@@ -498,7 +497,7 @@ body.gold .concept-ribbon{position:relative;overflow:hidden}
           </div>
           <div class="price-result" aria-live="polite">
             <p class="price-result-label" data-en="Estimated price" data-ar="السعر التقديري">Estimated price</p>
-            <output id="price-amount" class="price-amount">EGP 600</output>
+            <output id="price-amount" class="price-amount">EGP 700</output>
             <p id="price-summary" class="price-summary">30 seconds · Tabletop product ad · Standard quality · no voice-over</p>
             <a id="price-contact" class="button button-primary" href="#contact" target="_blank" rel="noopener noreferrer"><span id="price-cta-text" data-en="Ask about this package" data-ar="اسأل عن الباقة دي">Ask about this package</span></a>
           </div>
@@ -703,7 +702,7 @@ body.gold .concept-ribbon{position:relative;overflow:hidden}
   const reel = id => "https://www.facebook.com/reel/" + id + "/";
   const RAW_DEFAULTS = [
     { url: reel("1073108139126948"), vertical: true,
-      caption: pair("من أحدث أعمالنا لبراند ود — حلاوة طحينية", "من أحدث أعمالنا لبراند ود — حلاوة طحينية"),
+      client: pair("ود حلاوة طحينية بالتمر", "ود حلاوة طحينية بالتمر"),
       type: pair("إعلان بالذكاء الاصطناعي", "إعلان بالذكاء الاصطناعي"),
       title: pair("إعلان حلاوة طحينية", "إعلان حلاوة طحينية"),
       desc: pair("", "") },
@@ -741,7 +740,12 @@ body.gold .concept-ribbon{position:relative;overflow:hidden}
     { url: reel("1363147695804228"), vertical: true,
       type: pair("AI cartoon series", "سلسلة كرتونية بالذكاء الاصطناعي"),
       title: pair("Animated Character Stories", "حكايات شخصيات كرتونية"),
-      desc: pair("Original characters brought to life through short, entertaining stories.", "شخصيات أصلية تدب فيها الحياة من خلال حكايات قصيرة وممتعة.") }
+      desc: pair("Original characters brought to life through short, entertaining stories.", "شخصيات أصلية تدب فيها الحياة من خلال حكايات قصيرة وممتعة.") },
+    { url: reel("2753996565037973"), vertical: true,
+      client: pair("El Behrawy cast iron", "El Behrawy cast iron"),
+      type: pair("إعلان بالذكاء الاصطناعي", "إعلان بالذكاء الاصطناعي"),
+      title: pair("إعلان طاسة من الزهر", "إعلان طاسة من الزهر"),
+      desc: pair("", "") }
   ];
 
   function buildProject(fields) {
@@ -1071,7 +1075,7 @@ body.gold .concept-ribbon{position:relative;overflow:hidden}
   }
 
   function render(list) {
-    const approvedOrder = ["fb:1073108139126948", "fb:2646689495806646", "fb:27127902863573423", "fb:1478483230826323", "fb:1478140680915291", "fb:2118001358852939", "fb:1142814704801169", "fb:1109252104803509", "fb:1056300057368949", "fb:27655261734151071", "fb:1081454844385721", "fb:3674169399412917", "fb:1363147695804228", "fb:1092377130158840"];
+    const approvedOrder = ["fb:2753996565037973", "fb:1073108139126948", "fb:2646689495806646", "fb:27127902863573423", "fb:1478483230826323", "fb:1478140680915291", "fb:2118001358852939", "fb:1142814704801169", "fb:1109252104803509", "fb:1056300057368949", "fb:27655261734151071", "fb:1081454844385721", "fb:3674169399412917", "fb:1363147695804228", "fb:1092377130158840"];
     const rank = key => { const i = approvedOrder.indexOf(key); return i < 0 ? approvedOrder.length : i; };
     const visible = list.filter(p => !p.hidden).sort((a, b) => rank(a.key) - rank(b.key));
     const next = JSON.stringify(visible);
@@ -1108,16 +1112,14 @@ body.gold .concept-ribbon{position:relative;overflow:hidden}
   const durationSelect = $("#price-duration");
   const formatSelect = $("#price-format");
   const qualitySelect = $("#price-quality");
-  const qualityField = $("#quality-field");
   const voiceSelect = $("#price-voiceover");
   const priceOutput = $("#price-amount");
   const priceSummary = $("#price-summary");
   const priceContact = $("#price-contact");
 
   /* ---- PRICES (edit here) ---- */
-  const AI_BASIC = 600;        // 30 seconds, standard quality
+  const AI_BASIC = 700;        // 30 seconds, standard quality
   const AI_HIGH = 1200;        // 30 seconds, high quality
-  const AI_CARTOON = 400;      // 30 seconds, cartoon (single quality, no voice-over)
   const VOICE_OVER = 50;       // flat, whatever the duration
   const REAL_FROM = { phone: 5000, camera: 15000 };   // "starts from", final price by agreement
   const REAL_NOTES = {
@@ -1153,13 +1155,8 @@ body.gold .concept-ribbon{position:relative;overflow:hidden}
       cta = { en: "Discuss your project", ar: "نتفق على التفاصيل" };
     } else {
       const duration = Number(durationSelect.value);
-      const isCartoon = formatSelect.value === "cartoon";
-      qualityField.hidden = isCartoon;
-      if (isCartoon) { voiceSelect.value = "no"; voiceSelect.disabled = true; }
-      else voiceSelect.disabled = false;
-
-      const base = isCartoon ? AI_CARTOON : (qualitySelect.value === "high" ? AI_HIGH : AI_BASIC);
-      const voiceFee = !isCartoon && voiceSelect.value === "yes" ? VOICE_OVER : 0;
+      const base = qualitySelect.value === "high" ? AI_HIGH : AI_BASIC;
+      const voiceFee = voiceSelect.value === "yes" ? VOICE_OVER : 0;
       const total = Math.round(base * duration / 30) + voiceFee;
       money = lang === "ar" ? fmt(total) + " جنيه" : "EGP " + fmt(total);
 
@@ -1169,7 +1166,7 @@ body.gold .concept-ribbon{position:relative;overflow:hidden}
         ? (lang === "ar" ? "مع تعليق صوتي" : "with voice-over")
         : (lang === "ar" ? "من غير تعليق صوتي" : "no voice-over");
       const parts = [duration + (lang === "ar" ? " ثانية" : " seconds"), formatName];
-      if (!isCartoon) parts.push(qualityName);
+      parts.push(qualityName);
       parts.push(voiceName);
       summary = parts.join(" · ");
       message = lang === "ar"
