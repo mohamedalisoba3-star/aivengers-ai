@@ -703,12 +703,12 @@ body.gold .concept-ribbon{position:relative;overflow:hidden}
   const reel = id => "https://www.facebook.com/reel/" + id + "/";
   const RAW_DEFAULTS = [
     { url: reel("2753996565037973"), vertical: true,
-      caption: pair("من أحدث أعمالنا لبراند El Behrawy cast iron", "من أحدث أعمالنا لبراند El Behrawy cast iron"),
+      brand: pair("El Behrawy cast iron", "El Behrawy cast iron"),
       type: pair("إعلان بالذكاء الاصطناعي", "إعلان بالذكاء الاصطناعي"),
       title: pair("إعلان طاسة من الزهر", "إعلان طاسة من الزهر"),
       desc: pair("", "") },
     { url: reel("1073108139126948"), vertical: true,
-      caption: pair("من أحدث أعمالنا لبراند ود", "من أحدث أعمالنا لبراند ود"),
+      brand: pair("ود حلاوة طحينية بالتمر", "ود حلاوة طحينية بالتمر"),
       type: pair("إعلان بالذكاء الاصطناعي", "إعلان بالذكاء الاصطناعي"),
       title: pair("إعلان حلاوة طحينية", "إعلان حلاوة طحينية"),
       desc: pair("", "") },
@@ -763,6 +763,7 @@ body.gold .concept-ribbon{position:relative;overflow:hidden}
       realClient: !!fields.realClient,
       linkOnly: !!fields.linkOnly,
       client: fields.client || null,
+      brand: fields.brand || null,
       caption: fields.caption || null,
       type: fields.type || pair("", ""),
       title: fields.title,
@@ -872,112 +873,23 @@ body.gold .concept-ribbon{position:relative;overflow:hidden}
   function closeVideoModal() {
     modal.hidden = true;
     document.body.style.overflow = "";
-    activePlayerToken++;
-    if (fbPlayer) {try {fbPlayer.pause();} catch (_) {}}
-    fbPlayer=null;
-    soundButton.hidden=true;
-    playHint.hidden=true;
     modalPlayer.replaceChildren();
   }
-  let fbPlayer = null;
-  let activePlayerToken = 0;
-  let sdkPromise;
-  function loadPlayerSdk() {
-    if (!sdkPromise) sdkPromise = new Promise((resolve, reject) => {
-      if (window.FB) return resolve(window.FB);
-      window.fbAsyncInit = function() {
-        FB.init({xfbml:false, version:"v3.2"});
-        resolve(FB);
-      };
-      const script = document.createElement("script");
-      script.src = "https://connect.facebook.net/en_US/sdk.js";
-      script.onerror = reject;
-      document.body.append(script);
-    });
-    return sdkPromise;
-  }
-  const soundButton = document.createElement("button");
-  soundButton.type = "button";
-  soundButton.textContent = "تشغيل بالصوت / Play with sound";
-  soundButton.style.cssText = "position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:20;padding:10px 14px;border:0;border-radius:20px;background:#aed8ff;color:#08101c;white-space:nowrap;cursor:pointer";
-  soundButton.hidden = true;
-  modalFrame.append(soundButton);
-  soundButton.addEventListener("click", () => {
-    if (fbPlayer) {fbPlayer.unmute(); fbPlayer.setVolume(1); fbPlayer.play();}
-  });
-  const playHint = document.createElement("div");
-  playHint.setAttribute("aria-hidden", "true");
-  playHint.style.cssText = "position:absolute;inset:0;z-index:10;pointer-events:none;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:white;text-align:center;text-shadow:0 2px 6px #000";
-  playHint.innerHTML = '<span style="display:flex;align-items:center;justify-content:center;width:84px;height:84px;border:2px solid rgba(255,255,255,.95);border-radius:50%;background:rgba(0,0,0,.55);box-shadow:0 4px 30px rgba(0,0,0,.4);font:38px Arial;padding-left:6px">&#9654;</span>';
-  // Hidden attribute must override the overlay's inline flex display.
-  const hintStyle = document.createElement("style");
-  hintStyle.textContent = ".video-play-hint[hidden]{display:none!important}";
-  document.head.append(hintStyle);
-  playHint.className = "video-play-hint";
-  playHint.hidden = true;
-  modalFrame.append(playHint);
-  // Mobile Facebook uses a native video surface without SDK playback events.
-  // Keep the tap native, and remove its visual cue when that iframe gets focus.
-  window.setInterval(() => {
-    if (modal.hidden || playHint.hidden) return;
-    const active = document.activeElement;
-    if (active && active.tagName === "IFRAME" && modalPlayer.contains(active)) {
-      playHint.hidden = true;
-    }
-  }, 150);
   function openVideoModal(p, title) {
     modalPlayer.replaceChildren();
     modalFrame.classList.toggle("horizontal", !p.vertical);
-    fbPlayer = null;
-    playHint.hidden = true;
-    soundButton.hidden = true;
-    modalPlayer.style.direction = "ltr";
-    modalFrame.style.direction = "ltr";
-    const token = ++activePlayerToken;
-    if (p.key.startsWith("fb:")) {
-      const holder = document.createElement("div");
-      holder.id = "preview-fb-player-" + token;
-      holder.className = "fb-video";
-      holder.dataset.href = p.url;
-      holder.dataset.width = String(Math.round(p.vertical ? Math.min(540, window.innerWidth - 32, (window.innerHeight * 0.84) * 9 / 16) : Math.min(900, window.innerWidth - 32, (window.innerHeight * 0.84) * 16 / 9)));
-      holder.dataset.autoplay = "false";
-      holder.dataset.allowfullscreen = "true";
-      holder.dataset.showText = "false";
-      modalPlayer.append(holder);
-      loadPlayerSdk().then(FB => {
-        if (token !== activePlayerToken || modal.hidden) return;
-        const onReady = msg => {
-          if (msg.type !== "video" || msg.id !== holder.id) return;
-          FB.Event.unsubscribe("xfbml.ready", onReady);
-          if (token !== activePlayerToken || modal.hidden) return;
-          fbPlayer = msg.instance;
-          playHint.hidden = false;
-          fbPlayer.unmute();
-          fbPlayer.setVolume(1);
-          fbPlayer.play();
-          soundButton.hidden = true;
-          fbPlayer.subscribe("startedPlaying", () => {
-            playHint.hidden = true;
-            window.__previewPlayerStatus = {muted:fbPlayer.isMuted(),volume:fbPlayer.getVolume(),playing:true};
-            soundButton.hidden = true;
-          });
-          window.__previewPlayer = fbPlayer;
-        };
-        FB.Event.subscribe("xfbml.ready", onReady);
-        FB.XFBML.parse(modalPlayer);
-      }).catch(() => {soundButton.hidden=false;soundButton.textContent="تعذر تحميل المشغل. افتح الفيديو من شاهد العمل";});
-    } else {
-      const iframe = document.createElement("iframe");
-      iframe.src = p.embed; iframe.title=title; iframe.allowFullscreen=true;
-      iframe.allow="autoplay; encrypted-media; picture-in-picture";
-      modalPlayer.append(iframe);
-    }
+    const iframe = document.createElement("iframe");
+    iframe.src = p.embed;
+    iframe.title = title;
+    iframe.allowFullscreen = true;
+    iframe.allow = "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    modalPlayer.append(iframe);
     modalClose.setAttribute("aria-label", lang === "ar" ? "إغلاق الفيديو" : "Close video");
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     modalClose.focus();
   }
-  loadPlayerSdk().catch(() => {});
   modalClose.addEventListener("click", closeVideoModal);
   modal.addEventListener("click", event => { if (event.target === modal) closeVideoModal(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.hidden) closeVideoModal(); });
@@ -1009,7 +921,17 @@ body.gold .concept-ribbon{position:relative;overflow:hidden}
 
     const info = document.createElement("div");
     info.className = "project-info";
-    if (p.caption) {
+    if (p.brand && document.body.classList.contains("gold")) {
+      const badge = document.createElement("span");
+      badge.className = "project-client-badge";
+      badge.append(t("span", "client-label-text", { en: "One of our latest projects for ", ar: "من أحدث أعمالنا لبراند " }), t("strong", "client-name", p.brand));
+      info.append(badge);
+    } else if (p.brand) {
+      info.append(t("span", "project-client-badge", {
+        en: "One of our latest projects for " + (p.brand.en || ""),
+        ar: "من أحدث أعمالنا لبراند " + (p.brand.ar || "")
+      }));
+    } else if (p.caption) {
       info.append(t("span", "project-client-badge", p.caption));
     } else if (p.client && document.body.classList.contains("gold")) {
       const badge=document.createElement("span");badge.className="project-client-badge";
