@@ -702,8 +702,13 @@ body.gold .concept-ribbon{position:relative;overflow:hidden}
   /* =====================  BUILT-IN PROJECTS  ===================== */
   const reel = id => "https://www.facebook.com/reel/" + id + "/";
   const RAW_DEFAULTS = [
+    { url: reel("2753996565037973"), vertical: true,
+      caption: pair("من أحدث أعمالنا لبراند El Behrawy cast iron", "من أحدث أعمالنا لبراند El Behrawy cast iron"),
+      type: pair("إعلان بالذكاء الاصطناعي", "إعلان بالذكاء الاصطناعي"),
+      title: pair("إعلان طاسة من الزهر", "إعلان طاسة من الزهر"),
+      desc: pair("", "") },
     { url: reel("1073108139126948"), vertical: true,
-      caption: pair("من أحدث أعمالنا لبراند ود — حلاوة طحينية", "من أحدث أعمالنا لبراند ود — حلاوة طحينية"),
+      caption: pair("من أحدث أعمالنا لبراند ود", "من أحدث أعمالنا لبراند ود"),
       type: pair("إعلان بالذكاء الاصطناعي", "إعلان بالذكاء الاصطناعي"),
       title: pair("إعلان حلاوة طحينية", "إعلان حلاوة طحينية"),
       desc: pair("", "") },
@@ -1071,7 +1076,7 @@ body.gold .concept-ribbon{position:relative;overflow:hidden}
   }
 
   function render(list) {
-    const approvedOrder = ["fb:1073108139126948", "fb:2646689495806646", "fb:27127902863573423", "fb:1478483230826323", "fb:1478140680915291", "fb:2118001358852939", "fb:1142814704801169", "fb:1109252104803509", "fb:1056300057368949", "fb:27655261734151071", "fb:1081454844385721", "fb:3674169399412917", "fb:1363147695804228", "fb:1092377130158840"];
+    const approvedOrder = ["fb:2753996565037973", "fb:1073108139126948", "fb:2646689495806646", "fb:27127902863573423", "fb:1478483230826323", "fb:1478140680915291", "fb:2118001358852939", "fb:1142814704801169", "fb:1109252104803509", "fb:1056300057368949", "fb:27655261734151071", "fb:1081454844385721", "fb:3674169399412917", "fb:1363147695804228", "fb:1092377130158840"];
     const rank = key => { const i = approvedOrder.indexOf(key); return i < 0 ? approvedOrder.length : i; };
     const visible = list.filter(p => !p.hidden).sort((a, b) => rank(a.key) - rank(b.key));
     const next = JSON.stringify(visible);
